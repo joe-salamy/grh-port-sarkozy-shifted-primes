@@ -1,0 +1,5 @@
+Vendored from google-deepmind/formal-papers-2026 at commit
+f9d1bd914e884d4f49573abc7aa3f2ba82fec413, directory arxiv/2609.14471
+(Apache License 2.0; see LICENSE-formal-papers-2026).
+Paper modules were copied under ClaimProof/Papers/arxiv_2609_14471/ and their imports
+rewritten to ClaimProof.*.

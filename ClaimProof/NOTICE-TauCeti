@@ -1,0 +1,4 @@
+Vendored from TauCetiProject/TauCeti at commit
+d91980bdc255e6e50506be147ad9bcb88eb9fcc0 (Apache License 2.0; see LICENSE-TauCeti).
+TauCeti modules were copied under ClaimProof/TauCeti/ and their imports rewritten to
+ClaimProof.*.

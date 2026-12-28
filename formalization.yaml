@@ -1,0 +1,80 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "An explicit power-saving bound for Sárközy's Theorem on shifted primes, assuming GRH: Theorem 1.1 (the paper's main theorem, LaTeX label \"shifted primes\"), unconditional",
+    "description": "If A is a subset of {1, ..., N} and no difference of two elements of A equals p + 1 with p prime, then |A| is at most C N^(89/90 + ε), for every ε > 0, with C depending only on ε. Gu and Nguyên proved this assuming the Generalised Riemann Hypothesis for Dirichlet L-functions. The statement proved here has no such hypothesis: GRH is supplied by a Lean proof of it in a dependency. The conditional argument is ported from google-deepmind/formal-papers-2026, an AI-generated Lean formalization of the paper.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B30",
+      "11P55",
+      "11M26"
+    ]
+  },
+  "sources": [
+    {
+      "title": "An explicit power-saving bound for Sárközy's Theorem on shifted primes, assuming GRH",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Theorem 1.1 (the paper's main theorem, LaTeX label \"shifted primes\"). The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "location": "https://arxiv.org/abs/2609.14471",
+      "authors": [
+        "Qijun Gu",
+        "Minh Quang Nguyên"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. The conditional proof is taken from the directory arxiv/2609.14471 (theorem shifted_primes_sarkozy_bound_of_grh). Its supporting libraries are also vendored: 29 PaperLib files from google-deepmind/formal-papers at commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86 and 396 TauCeti files from TauCetiProject/TauCeti at commit d91980bdc255e6e50506be147ad9bcb88eb9fcc0. All three are under Apache License 2.0. Comparing every vendored Lean file with those commits, ignoring module headers, imports, set_option lines, indentation and blank lines, all 20 paper files, all 396 TauCeti files and 28 of the 29 PaperLib files are unchanged; PaperLib/NumberTheory/Sieve/Kloosterman.lean has one proof step rewritten. Two source files, DirichletGRHBounds.lean and CoeffErrTwoCounterexample.lean, were not taken. The new part is ClaimProof.lean, which derives the GRH hypothesis from the theorem OAI.NumberTheory.GRH.generalized_riemann_hypothesis in the dependency."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Theorem 1.1 (the paper's main theorem, LaTeX label \"shifted primes\")",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "The GRH hypothesis is removed. The paper's bound |A| << N^(89/90 + o(1)) is written in the equivalent form: for every ε > 0 there is C > 0, depending only on ε, such that |A| <= C N^(89/90 + ε) for all N >= 1 and all admissible A. Nothing else in the statement differs. The paper's remark that the method also works for p - 1 is not claimed. Some intermediate estimates in the proof differ from the paper's: the source formalization reports five discrepancies in the manuscript's lemmas and uses repaired versions, which do not change the final bound."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

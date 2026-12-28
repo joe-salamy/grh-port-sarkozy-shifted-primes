@@ -1,0 +1,4 @@
+Vendored from google-deepmind/formal-papers at commit
+73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache License 2.0; see LICENSE-formal-papers).
+PaperLib modules were copied under ClaimProof/PaperLib/ and their imports rewritten to
+ClaimProof.*.
